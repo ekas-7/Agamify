@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import Agamify from "@/components/icons/Agamify.png";
+import { useThemeClasses } from "../hooks/useThemeClasses";
 
 const steps = [
     {
@@ -31,6 +32,7 @@ const steps = [
 ];
 
 const HowToUse = () => {
+    const { bg, text, textMuted } = useThemeClasses();
     const [activeStep, setActiveStep] = useState(0);
     const [videoStates, setVideoStates] = useState({
         0: { loaded: false, error: false },
@@ -86,13 +88,13 @@ const HowToUse = () => {
     };
 
     return (
-        <section className="min-h-[1000px] flex flex-col items-center justify-center">
+        <section className={`min-h-[1000px] flex flex-col items-center justify-center ${bg}`}>
             <main className="max-w-6xl mx-auto px-4 py-10">
                 <div className="flex flex-col items-center justify-center gap-5">
-                    <h1 className="text-4xl font-bold text-center tracking-tighter font-jura uppercase mt-40 text-white">
+                    <h1 className={`text-4xl font-bold text-center tracking-tighter font-jura uppercase mt-40 ${text}`}>
                         How to Use Agamify
                     </h1>
-                    <p className="text-lg text-white text-center max-w-4xl mx-auto mb-10 font-fustat font-light leading-relaxed">
+                    <p className={`text-lg ${text} text-center max-w-4xl mx-auto mb-10 font-fustat font-light leading-relaxed`}>
                         AGAMIFY isn&apos;t just for code migration. It&apos;s a
                         versatile tool for learning, prototyping, modernizing,
                         and comparing architectures—frontend, backend, or
@@ -143,7 +145,7 @@ const HowToUse = () => {
                                                 className={`text-2xl font-bold font-jura uppercase tracking-wide mb-3 transition-all duration-700 ease ${
                                                     activeStep === index
                                                         ? "text-[#F0D1FF] scale-105 translate-x-3"
-                                                        : "text-white scale-100 hover:scale-102 hover:translate-x-1 hover:transition-all hover:duration-500"
+                                                        : `${text} scale-100 hover:scale-102 hover:translate-x-1 hover:transition-all hover:duration-500`
                                                 }`}
                                             >
                                                 {step.title}
@@ -156,7 +158,7 @@ const HowToUse = () => {
                                                         : "max-h-0 opacity-0 scale-95 translate-y-2"
                                                 }`}
                                             >
-                                                <p className="text-gray-300 text-base font-fustat font-light leading-relaxed pt-1 transform transition-all duration-500 ease-out">
+                                                <p className={`${textMuted} text-base font-fustat font-light leading-relaxed pt-1 transform transition-all duration-500 ease-out`}>
                                                     {step.description}
                                                 </p>
                                             </div>

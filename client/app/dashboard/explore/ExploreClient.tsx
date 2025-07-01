@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Session } from "next-auth";
 import type { IRepository } from "../../../models/User";
 import BetaPopup from "@/components/BetaPopup";
+import { useThemeClasses } from "../../hooks/useThemeClasses";
 
 interface ExploreClientProps {
   session: Session | null;
@@ -20,6 +21,7 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
   const [filter, setFilter] = useState<FilterType>('all');
   const [sort, setSort] = useState<SortType>('name');
   const [showBetaPopup, setShowBetaPopup] = useState(false);
+  const { bg, text, textMuted, glassCard, glassCardHover, buttonPrimary, buttonSecondary } = useThemeClasses();
 
   if (!session) {
     router.push("/");
@@ -56,13 +58,13 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 py-8">
+    <div className={`min-h-screen ${bg} ${text} relative overflow-hidden`}>
+      <div className="relative z-10 max-w-[1400px] mx-auto p-4">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-white/80 hover:text-white transition-colors font-fustat"
+            className={`flex items-center gap-2 ${textMuted} hover:${text} transition-colors font-fustat`}
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
@@ -73,24 +75,24 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
 
         {/* Title */}
         <div className="text-center mb-12">
-          <div className="flex justify-center items-center text-white text-center font-fustat font-light rounded-full w-fit bg-white/10 border-white/10 px-5 py-2.5 border-1 mx-auto mb-6">
+          <div className={`flex justify-center items-center ${text} text-center font-fustat font-light rounded-full w-fit ${glassCard} px-5 py-2.5 border-1 mx-auto mb-6`}>
             Explore & Manage
           </div>
-          <h1 className="text-5xl font-bold font-jura text-white text-center tracking-tighter uppercase mb-4">
+          <h1 className={`text-5xl font-bold font-jura ${text} text-center tracking-tighter uppercase mb-4`}>
             Your Repositories
           </h1>
-          <p className="text-xl text-white/70 text-center font-fustat max-w-3xl mx-auto">
+          <p className={`text-xl ${textMuted} text-center font-fustat max-w-3xl mx-auto`}>
             Browse, filter, and manage all your connected repositories in one place.
           </p>
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white/10 backdrop-blur-sm rounded-[40px] p-6 border border-white/10 mb-8">
+        <div className={`${glassCard} rounded-[40px] p-6 mb-6`}>
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             {/* Search */}
             <div className="relative flex-1 max-w-md">
               <svg 
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-white/60" 
+                className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 ${textMuted}`} 
                 fill="currentColor" 
                 viewBox="0 0 20 20"
               >
@@ -101,7 +103,7 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
                 placeholder="Search repositories..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-full text-white placeholder-white/60 focus:outline-none focus:border-[#68A2FF] transition-colors"
+                className={`w-full pl-10 pr-4 py-3 ${glassCard} ${text} placeholder-opacity-60 focus:outline-none focus:border-[#68A2FF] transition-colors`}
               />
             </div>
 
@@ -110,7 +112,7 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
               <select
                 value={filter}
                 onChange={(e) => setFilter(e.target.value as FilterType)}
-                className="px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white focus:outline-none focus:border-[#68A2FF] transition-colors"
+                className={`px-4 py-2 ${glassCard} ${text} focus:outline-none focus:border-[#68A2FF] transition-colors`}
               >
                 <option value="all">All Repos</option>
                 <option value="public">Public</option>
@@ -120,7 +122,7 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortType)}
-                className="px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white focus:outline-none focus:border-[#68A2FF] transition-colors"
+                className={`px-4 py-2 ${glassCard} ${text} focus:outline-none focus:border-[#68A2FF] transition-colors`}
               >
                 <option value="name">Sort by Name</option>
                 <option value="updated">Recently Updated</option>
@@ -133,14 +135,14 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
 
         {/* Repository Grid */}
         {sortedRepos.length === 0 ? (
-          <div className="bg-white/10 backdrop-blur-sm rounded-[40px] p-12 border border-white/10 text-center">
-            <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-8 h-8 text-white/60" fill="currentColor" viewBox="0 0 20 20">
+          <div className={`${glassCard} rounded-[40px] p-12 text-center`}>
+            <div className={`w-16 h-16 ${glassCard} rounded-full flex items-center justify-center mx-auto mb-6`}>
+              <svg className={`w-8 h-8 ${textMuted}`} fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
               </svg>
             </div>
-            <h3 className="text-2xl font-jura font-bold text-white mb-4">No Repositories Found</h3>
-            <p className="text-white/60 font-fustat">
+            <h3 className={`text-2xl font-jura font-bold ${text} mb-4`}>No Repositories Found</h3>
+            <p className={`${textMuted} font-fustat`}>
               {searchTerm ? 'Try adjusting your search terms or filters.' : 'Import your GitHub repositories to get started.'}
             </p>
           </div>
@@ -149,12 +151,12 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
             {sortedRepos.map((repo) => (
               <div
                 key={repo.githubId}
-                className="group bg-white/10 backdrop-blur-sm rounded-[40px] p-6 border border-white/10 hover:border-[#68A2FF]/25 transition-all duration-300 hover:bg-white/15 cursor-pointer"
+                className={`${glassCard} ${glassCardHover} rounded-[40px] p-6 cursor-pointer transition-all duration-300`}
                 onClick={() => handleViewRepo(repo)}
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="w-12 h-12 bg-gradient-to-r from-[#68A2FF] to-[#2D18FB] rounded-lg flex items-center justify-center">
-                    <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className={`w-6 h-6 ${text}`} fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
                     </svg>
                   </div>
@@ -168,10 +170,10 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
                 </div>
 
                 <div className="mb-4">
-                  <h3 className="text-xl font-jura font-bold text-white group-hover:text-[#68A2FF] transition-colors mb-2">
+                  <h3 className={`text-xl font-jura font-bold ${text} group-hover:text-[#68A2FF] transition-colors mb-2`}>
                     {repo.name}
                   </h3>
-                  <p className="text-white/70 font-fustat text-sm leading-relaxed line-clamp-3">
+                  <p className={`${textMuted} font-fustat text-sm leading-relaxed line-clamp-3`}>
                     {repo.description || 'No description available'}
                   </p>
                 </div>

@@ -7,8 +7,10 @@ import stack from "@/components/svg/stack.svg";
 import modren from "@/components/svg/modren.svg";
 import team from "@/components/svg/team.svg";
 import Image from "next/image";
+import { useThemeClasses } from "../hooks/useThemeClasses";
 
 const WhatYouCanDo = () => {
+    const { bg, text, textMuted, glassCard, glassCardHover } = useThemeClasses();
     const featureCards = [
         {
             id: "cross-migrate",
@@ -53,7 +55,7 @@ const WhatYouCanDo = () => {
             foregroundIcon: team,
         },
     ];    return (
-        <section className="min-h-[1000px] flex flex-col items-center justify-center relative">
+        <section className={`min-h-[1000px] flex flex-col items-center justify-center relative ${bg}`}>
             {/* Background gradient image */}
             <div className="absolute inset-0 flex items-center justify-center">
                 <Image
@@ -65,10 +67,10 @@ const WhatYouCanDo = () => {
             </div>
             <main className="max-w-6xl mx-auto px-4 py-10 relative z-10">
                 <div className="flex flex-col items-center justify-center gap-5">
-                    <h1 className="text-4xl font-bold text-center tracking-tighter font-jura uppercase mt-40 text-white">
+                    <h1 className={`text-4xl font-bold text-center tracking-tighter font-jura uppercase mt-40 ${text}`}>
                         What you can do with AGAMIFY
                     </h1>
-                    <p className="text-lg text-white text-center max-w-4xl mx-auto mb-10 font-fustat font-light leading-relaxed">
+                    <p className={`text-lg ${text} text-center max-w-4xl mx-auto mb-10 font-fustat font-light leading-relaxed`}>
                         AGAMIFY isn&apos;t just for code migration. It&apos;s a
                         versatile tool for learning, prototyping, modernizing,
                         and comparing frontend architectures — all from a single
@@ -79,7 +81,7 @@ const WhatYouCanDo = () => {
                     {featureCards.map((card) => (
                         <div
                             key={card.id}
-                            className="w-full h-[350px] bg-white/10 backdrop-blur-sm rounded-[40px] p-8 border border-white/10 hover:border-[#68A2FF]/25 cursor-pointer select-none transition-all duration-300 flex flex-col items-center justify-center text-center relative group"
+                            className={`w-full h-[350px] ${glassCard} ${glassCardHover} rounded-[40px] p-8 hover:border-[#68A2FF]/25 cursor-pointer select-none transition-all duration-300 flex flex-col items-center justify-center text-center relative group`}
                             style={{
                                 background: "rgba(255, 255, 255, 0.1)",
                             }}
@@ -103,10 +105,10 @@ const WhatYouCanDo = () => {
                                         height={32}
                                     />
                                 </div>
-                                <h2 className="text-2xl font-semibold text-white mb-2 font-jura uppercase tracking-tighter">
+                                <h2 className={`text-2xl font-semibold ${text} mb-2 font-jura uppercase tracking-tighter`}>
                                     {card.title}
                                 </h2>{" "}
-                                <p className="text-white text-opacity-80 font-fustat font-light leading-relaxed">
+                                <p className={`${textMuted} font-fustat font-light leading-relaxed`}>
                                     {card.description}
                                 </p>
                             </div>

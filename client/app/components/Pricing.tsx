@@ -1,6 +1,9 @@
 "use client";
 
+import { useThemeClasses } from "../hooks/useThemeClasses";
+
 const Pricing = () => {
+    const { bg, text, textMuted, glassCard, buttonPrimary, buttonSecondary } = useThemeClasses();
     const pricingTiers = [
         {
             id: "free",
@@ -17,7 +20,7 @@ const Pricing = () => {
                 "Community support",
             ],
             buttonText: "Get Started",
-            buttonStyle: "bg-gray-600 hover:bg-gray-700 text-white",
+            buttonStyle: buttonSecondary,
             popular: false,
         },
         {
@@ -35,7 +38,7 @@ const Pricing = () => {
                 "Email support",
             ],
             buttonText: "Buy now",
-            buttonStyle: "bg-[#2D1AE6] hover:bg-[#4A3FE7] text-white",
+            buttonStyle: buttonPrimary,
             popular: true,
         },
         {
@@ -53,18 +56,18 @@ const Pricing = () => {
                 "All Premium features included",
             ],
             buttonText: "Contact us",
-            buttonStyle: "bg-[#2D1AE6] hover:bg-[#4A3FE7] text-white",
+            buttonStyle: buttonPrimary,
             popular: false,
         },
     ];
     return (
-        <section className="min-h-[1000px] flex flex-col items-center justify-center bg-black mb-52">
+        <section className={`min-h-[1000px] flex flex-col items-center justify-center ${bg} mb-52`}>
             <main className="max-w-6xl mx-auto px-4 py-10">
                 <div className="flex flex-col items-center justify-center gap-5">
-                    <h1 className="text-4xl font-bold text-center tracking-tighter font-jura uppercase mt-40 text-white">
+                    <h1 className={`text-4xl font-bold text-center tracking-tighter font-jura uppercase mt-40 ${text}`}>
                         PAY ONCE, USE FOREVER, UPGRADE FOR FREE
                     </h1>
-                    <p className="text-lg text-white text-center max-w-4xl mx-auto mb-10 font-fustat font-light leading-relaxed">
+                    <p className={`text-lg ${text} text-center max-w-4xl mx-auto mb-10 font-fustat font-light leading-relaxed`}>
                         Flexible pricing for any team size. It&apos;s a one-time
                         payment you only buy a license once, and all future
                         updates are free for you forever.
@@ -72,7 +75,7 @@ const Pricing = () => {
                 </div>                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 justify-center items-stretch max-w-6xl mx-auto">                    {pricingTiers.map((tier) => (
                         <div
                             key={tier.id}
-                            className={`relative w-full rounded-[40px] p-8 transition-all duration-300 flex flex-col bg-white/10 ${
+                            className={`relative w-full rounded-[40px] p-8 transition-all duration-300 flex flex-col ${glassCard} ${
                                 tier.popular
                                     ? "outline-4 outline-[#2D1AE6]"
                                     : ""
@@ -84,7 +87,7 @@ const Pricing = () => {
                             }}
                         >
                             <div className="text-left mb-6">
-                                <div className="inline-block bg-black text-gray-300 px-3 py-1.5 rounded-full font-inter text-sm font-light mb-6">
+                                <div className={`inline-block ${glassCard} ${textMuted} px-3 py-1.5 rounded-full font-inter text-sm font-light mb-6`}>
                                     {tier.name}
                                 </div>
 
@@ -92,15 +95,15 @@ const Pricing = () => {
                                     <span className="text-2xl self-start text-[#F0D1FF] font-light mr-1">
                                         $
                                     </span>
-                                    <span className="text-6xl font-light text-white">
+                                    <span className={`text-6xl font-light ${text}`}>
                                         {tier.price}
                                     </span>
-                                    <span className="text-2xl text-white font-light self-end -translate-y-1">
+                                    <span className={`text-2xl ${text} font-light self-end -translate-y-1`}>
                                         /month
                                     </span>
                                 </div>
 
-                                <p className="text-gray-400 text-base leading-relaxed mb-8">
+                                <p className={`${textMuted} text-base leading-relaxed mb-8`}>
                                     {tier.description}
                                 </p>
                             </div>
@@ -109,11 +112,11 @@ const Pricing = () => {
                                     {tier.features.map((feature, index) => (
                                         <li
                                             key={index}
-                                            className="flex items-center text-gray-300"
+                                            className={`flex items-center ${textMuted}`}
                                         >
-                                            <div className="w-5 h-5 bg-gray-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                            <div className={`w-5 h-5 ${glassCard} rounded-full flex items-center justify-center mr-3 flex-shrink-0`}>
                                                 <svg
-                                                    className="w-3 h-3 text-white"
+                                                    className={`w-3 h-3 ${text}`}
                                                     fill="currentColor"
                                                     viewBox="0 0 20 20"
                                                 >
@@ -124,7 +127,7 @@ const Pricing = () => {
                                                     />
                                                 </svg>
                                             </div>
-                                            <span className="text-sm text-gray-300">
+                                            <span className={`text-sm ${textMuted}`}>
                                                 {feature}
                                             </span>
                                         </li>

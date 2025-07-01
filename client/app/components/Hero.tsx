@@ -4,10 +4,12 @@ import Image from "next/image";
 import HeroGradient from "@/components/svg/heroGradient.png";
 import { useRouter } from "next/navigation";
 import { useSession, signIn } from "next-auth/react";
+import { useThemeClasses } from "../hooks/useThemeClasses";
 
 const Hero = () => {
     const router = useRouter();
     const { status } = useSession();
+    const { bg, text, textMuted, glassCard, buttonPrimary, buttonSecondary } = useThemeClasses();
 
     const handleGetStarted = () => {
         if (status === "authenticated") {
@@ -18,18 +20,20 @@ const Hero = () => {
     };
 
     return (
-        <section className="min-h-[900px] -translate-y-22 flex justify-center items-center rounded-b-[40px] relative overflow-hidden">
+        <section
+            className={`min-h-[900px] -translate-y-22 flex justify-center items-center rounded-b-[40px] relative overflow-hidden ${bg} ${text}`}
+        >
             <main className="max-w-6xl flex gap-14 justify-center items-center flex-col relative z-10">
-                <div className="flex justify-center items-center text-white text-center font-fustat font-light rounded-full w-fit bg-white/10 border-white/10 px-5 py-2.5 border-1 mx-auto">
+                <div className={`flex justify-center items-center ${text} text-center font-fustat font-light rounded-full w-fit ${glassCard} px-5 py-2.5 mx-auto`}>
                     Code once build everywhere visualize everything.
                 </div>
                 <div>
                     <div className="flex flex-col gap-5 justify-center items-center text-center">
-                        <h1 className="text-6xl font-bold font-jura text-white text-center tracking-tighter uppercase flex-1 w-full">
+                        <h1 className={`text-6xl font-bold font-jura ${text} text-center tracking-tighter uppercase flex-1 w-full`}>
                             Migrate and Visualize code <br /> across frameworks.
                             Instantly.
                         </h1>
-                        <p className="max-w-3xl text-white/70 text-center font-fustat text-xl mx-auto">
+                        <p className={`max-w-3xl ${textMuted} text-center font-fustat text-xl mx-auto`}>
                             AGAMIFY lets you import any codebase, visualize its
                             architecture, and transform it into other frameworks
                             using one intelligent agent.
@@ -37,12 +41,12 @@ const Hero = () => {
                     </div>
                     <div className="flex justify-center items-center mt-10 gap-5">
                         <button
-                            className="bg-white text-black px-6 py-3 rounded-full font-inter cursor-pointer select-none hover:bg-[#2D1AE6] hover:text-white transition-colors ease"
+                            className={`${buttonPrimary} px-6 py-3 rounded-full font-inter cursor-pointer select-none transition-colors ease`}
                             onClick={handleGetStarted}
                         >
                             GET STARTED
                         </button>
-                        <button className="bg-[#211C5540] text-white px-6 py-3 rounded-full font-inter cursor-pointer select-none hover:bg-[#2D1AE6] hover:text-white transition-colors ease">
+                        <button className={`${buttonSecondary} px-6 py-3 rounded-full font-inter cursor-pointer select-none transition-colors ease`}>
                             TRY A DEMO
                         </button>
                     </div>
