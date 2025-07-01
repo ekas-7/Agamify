@@ -28,7 +28,7 @@ interface RepoAnalysis {
 
 export default function RepoPageClient({ repo }: RepoPageClientProps) {
   const router = useRouter();
-  const { bg, text, textMuted, glassCard, glassCardHover, buttonPrimary, buttonSecondary } = useThemeClasses();
+  const { bg, text, textMuted, glassCard, buttonPrimary, buttonSecondary } = useThemeClasses();
   const [activeTab, setActiveTab] = useState<'overview' | 'visualization' | 'migration'>('overview');
   const [analysis, setAnalysis] = useState<RepoAnalysis | null>(null);
   const [loading, setLoading] = useState(false);

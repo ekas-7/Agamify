@@ -21,7 +21,7 @@ export default function ExploreClient({ session, repos }: ExploreClientProps) {
   const [filter, setFilter] = useState<FilterType>('all');
   const [sort, setSort] = useState<SortType>('name');
   const [showBetaPopup, setShowBetaPopup] = useState(false);
-  const { bg, text, textMuted, glassCard, glassCardHover, buttonPrimary, buttonSecondary } = useThemeClasses();
+  const { bg, text, textMuted, glassCard, glassCardHover } = useThemeClasses();
 
   if (!session) {
     router.push("/");

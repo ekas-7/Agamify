@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { useThemeClasses } from "../hooks/useThemeClasses";
 
 interface BetaMarqueeProps {
     onJoinBeta: () => void;
@@ -11,7 +10,6 @@ const BetaMarquee = ({ onJoinBeta }: BetaMarqueeProps) => {
     const [isVisible, setIsVisible] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
     const { status } = useSession();
-    const { text, textMuted, bgGlassStrong, bgGlass } = useThemeClasses();
 
     useEffect(() => {
         // Check if user has dismissed the marquee or is already a beta tester

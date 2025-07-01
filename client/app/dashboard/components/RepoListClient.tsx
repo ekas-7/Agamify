@@ -21,9 +21,7 @@ export default function RepoListClient({ repos }: { repos: Repo[] }) {
     textMutedStrong, 
     buttonPrimary, 
     buttonSecondary, 
-    bgGlass, 
-    textOpposite, 
-    bgOpposite 
+    bgGlass
   } = useThemeClasses();
 
   if (repos.length === 0) {
