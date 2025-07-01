@@ -22,7 +22,27 @@ html, body {
     margin: 0;
     padding: 0;
     height: 100%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme-based styles */
+[data-theme="dark"] {
     background-color: black;
+    color: white;
+}
+
+[data-theme="light"] {
+    background-color: white;
+    color: black;
+}
+
+/* Ensure all elements inherit theme colors by default */
+[data-theme="dark"] * {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] * {
+    border-color: rgba(0, 0, 0, 0.1);
 }
 
 /* Custom scrollbar */

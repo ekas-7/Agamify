@@ -5,11 +5,15 @@ module.exports = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './ui/**/*.{js,ts,jsx,tsx,mdx}',
-  ],  theme: {
+  ],
+  theme: {
     extend: {
       fontFamily: {
         jura: ['var(--font-jura)', 'sans-serif'],
         fustat: ['var(--font-fustat)', 'sans-serif'],
+      },
+      transitionProperty: {
+        'theme': 'background-color, color, border-color',
       },
     },
   },
