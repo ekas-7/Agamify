@@ -6,6 +6,7 @@ import HowToUse from "./components/HowToUse";
 import WhatYouCanDo from "./components/WhatYouCanDo";
 import Pricing from "./components/Pricing";
 import BetaMarquee from "./components/BetaMarquee";
+import { useThemeClasses } from "./hooks/useThemeClasses";
 
 export default function LandingPage() {
     const [showBetaPopup, setShowBetaPopup] = useState(false);
@@ -13,6 +14,7 @@ export default function LandingPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const { data: session, status } = useSession();
+    const { bg, text, glassCard, textMuted, buttonPrimary, buttonSecondary, bgOverlay } = useThemeClasses();
 
     // Check if user is first-time visitor and show beta popup
     useEffect(() => {
@@ -129,13 +131,13 @@ export default function LandingPage() {
     };
 
     return (
-        <main>
+        <div className={`${bg} ${text} transition-colors duration-200`}>
             <BetaMarquee onJoinBeta={handleJoinBetaFromMarquee} />
             {/* Beta Tester Popup */}
             {showBetaPopup && (
-                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className={`fixed inset-0 ${bgOverlay} backdrop-blur-sm z-50 flex items-center justify-center p-4`}>
                     <div 
-                        className="bg-white/10 backdrop-blur-sm rounded-[40px] p-8 max-w-md w-full mx-4 border border-white/10 relative group"
+                        className={`${glassCard} rounded-[40px] p-8 max-w-md w-full mx-4 relative group`}
                         style={{
                             boxShadow: "0px 16px 48px rgba(240, 209, 255, 0.16), 0px 4px 12px rgba(240, 209, 255, 0.16)"
                         }}
@@ -152,13 +154,13 @@ export default function LandingPage() {
                                 </svg>
                             </div>
                             
-                            <h2 className="text-2xl font-jura font-bold text-white mb-3 uppercase tracking-tighter">
+                            <h2 className={`text-2xl font-jura font-bold ${text} mb-3 uppercase tracking-tighter`}>
                                 {submitted ? "Welcome to Beta!" : "Join AGAMIFY Beta!"}
                             </h2>
                             
                             {!submitted ? (
                                 <>
-                                    <p className="text-white/80 font-fustat font-light mb-6 leading-relaxed text-base">
+                                    <p className={`${textMuted} font-fustat font-light mb-6 leading-relaxed text-base`}>
                                         {status === "authenticated" 
                                             ? "You're signed in! Join our beta testing program to get early access and help shape AGAMIFY's future."
                                             : "Sign in with GitHub and join our beta testing program to get early access and help shape AGAMIFY's future."
@@ -171,7 +173,7 @@ export default function LandingPage() {
                                             placeholder="Enter your email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:border-[#F0D1FF]/50 focus:ring-2 focus:ring-[#F0D1FF]/20 font-fustat transition-all duration-300"
+                                            className={`w-full px-4 py-3 rounded-lg ${glassCard} ${text} placeholder-opacity-60 focus:outline-none focus:border-[#F0D1FF]/50 focus:ring-2 focus:ring-[#F0D1FF]/20 font-fustat transition-all duration-300`}
                                             required
                                             disabled={isSubmitting}
                                         />
@@ -179,7 +181,7 @@ export default function LandingPage() {
                                             <button
                                                 type="button"
                                                 onClick={handleCloseBetaPopup}
-                                                className="flex-1 bg-[#211C5540] text-white px-4 py-3 rounded-full font-inter cursor-pointer select-none hover:bg-white/20 transition-colors ease"
+                                                className={`flex-1 ${buttonSecondary} px-4 py-3 rounded-full font-inter cursor-pointer select-none transition-colors ease`}
                                                 disabled={isSubmitting}
                                             >
                                                 Maybe Later
@@ -187,7 +189,7 @@ export default function LandingPage() {
                                             <button
                                                 type="submit"
                                                 disabled={isSubmitting || !email}
-                                                className="flex-1 bg-white text-black px-4 py-3 rounded-full font-inter cursor-pointer select-none hover:bg-[#2D1AE6] hover:text-white transition-colors ease disabled:opacity-50 disabled:cursor-not-allowed"
+                                                className={`flex-1 ${buttonPrimary} px-4 py-3 rounded-full font-inter cursor-pointer select-none transition-colors ease disabled:opacity-50 disabled:cursor-not-allowed`}
                                             >
                                                 {isSubmitting 
                                                     ? 'Processing...' 
@@ -202,10 +204,10 @@ export default function LandingPage() {
                             ) : (
                                 <div className="text-center">
                                     <div className="text-4xl mb-4">🎉</div>
-                                    <p className="text-white/90 font-fustat mb-4">
+                                    <p className={`${text} font-fustat mb-4`}>
                                         Thanks for joining our beta testing program! You&apos;ll be notified when new features are available.
                                     </p>
-                                    <p className="text-white/70 font-fustat text-sm">
+                                    <p className={`${textMuted} font-fustat text-sm`}>
                                         Check your dashboard for exclusive beta features.
                                     </p>
                                 </div>
@@ -213,7 +215,7 @@ export default function LandingPage() {
                             
                             <button
                                 onClick={handleCloseBetaPopup}
-                                className="absolute top-6 right-6 text-white/60 hover:text-white transition-colors duration-300"
+                                className={`absolute top-6 right-6 ${textMuted} hover:${text} transition-colors duration-300`}
                             >
                                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                                     <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -228,6 +230,6 @@ export default function LandingPage() {
             <HowToUse />
             <WhatYouCanDo />
             <Pricing />
-        </main>
+        </div>
     );
 }

@@ -42,7 +42,7 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body
-                className={`${jura.variable} ${inter.variable} ${fustat.variable}`}
+                className={`${jura.variable} ${inter.variable} ${fustat.variable} transition-colors duration-200`}
             >
                 <Providers>
                 <Navbar />
