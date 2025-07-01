@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { useThemeClasses } from "../hooks/useThemeClasses";
 
 interface BetaMarqueeProps {
     onJoinBeta: () => void;
@@ -10,6 +11,7 @@ const BetaMarquee = ({ onJoinBeta }: BetaMarqueeProps) => {
     const [isVisible, setIsVisible] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
     const { status } = useSession();
+    const { text, textMuted, bgGlassStrong, bgGlass } = useThemeClasses();
 
     useEffect(() => {
         // Check if user has dismissed the marquee or is already a beta tester
@@ -43,7 +45,7 @@ const BetaMarquee = ({ onJoinBeta }: BetaMarqueeProps) => {
 
     return (
         <div className="fixed top-0 left-0 w-full z-60 bg-gradient-to-r from-[#2D18FB] via-[#68A2FF] to-[#F0D1FF] py-3 px-4 shadow-lg">
-            <div className="flex items-center justify-center gap-4 text-white">
+            <div className={`flex items-center justify-center gap-4 text-white`}>
                 <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
                     <span className="font-fustat font-light text-sm md:text-base">
