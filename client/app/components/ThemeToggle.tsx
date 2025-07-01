@@ -10,7 +10,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className={`p-2 rounded-full transition-colors duration-200 ${bgGlass} ${bgGlassHover} ${text}`}
+      className={`p-2 rounded-full transition-colors duration-300 ${bgGlass} ${bgGlassHover} ${text}`}
       aria-label="Toggle theme"
     >
       {theme === "dark" ? (

@@ -131,7 +131,7 @@ export default function LandingPage() {
     };
 
     return (
-        <div className={`${bg} ${text} transition-colors duration-200`}>
+        <div className={`${bg} ${text} transition-colors duration-300`}>
             <BetaMarquee onJoinBeta={handleJoinBetaFromMarquee} />
             {/* Beta Tester Popup */}
             {showBetaPopup && (

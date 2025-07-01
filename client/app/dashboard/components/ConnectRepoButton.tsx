@@ -189,7 +189,7 @@ export default function ConnectRepoButton() {
                   {availableForImport.map((repo) => (
                     <div
                       key={repo.id}
-                      className={`p-4 rounded-lg border cursor-pointer select-none transition-all duration-200 ${
+                      className={`p-4 rounded-lg border cursor-pointer select-none transition-all duration-300 ${
                         selectedRepos.has(repo.id)
                           ? 'bg-[#68A2FF]/20 border-[#68A2FF]/50'
                           : 'bg-white/5 border-white/10 hover:bg-white/10'
@@ -200,7 +200,7 @@ export default function ConnectRepoButton() {
                           <div className="flex items-center gap-3 mb-2">
                             <div 
                               onClick={() => toggleRepoSelection(repo.id)}
-                              className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-all duration-200 cursor-pointer ${
+                              className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-all duration-300 cursor-pointer ${
                                 selectedRepos.has(repo.id)
                                   ? 'bg-[#68A2FF] border-[#68A2FF]'
                                   : 'border-white/30 hover:border-white/50'
